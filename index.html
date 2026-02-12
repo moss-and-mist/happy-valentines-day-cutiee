@@ -1,0 +1,249 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>For Bandhul | My Forever</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@700&family=Quicksand:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root { --p: #ff4d6d; --bg: #fff0f3; }
+        body { font-family: 'Quicksand', sans-serif; background-color: var(--bg); color: #2b2d42; overflow: hidden; margin: 0; }
+        .handwritten { font-family: 'Dancing Script', cursive; }
+        
+        /* Sparkle Trail */
+        .sparkle-point {
+            position: fixed; pointer-events: none; width: 6px; height: 6px;
+            background: white; border-radius: 50%; box-shadow: 0 0 10px #ff4d6d;
+            z-index: 100; animation: sparkleFade 0.8s linear forwards;
+        }
+        @keyframes sparkleFade { 0% { opacity: 1; transform: scale(1); } 100% { opacity: 0; transform: scale(2) translateY(-20px); } }
+
+        /* Floating Hearts */
+        .heart { position: fixed; color: #ffb3c1; z-index: 1; pointer-events: none; animation: floatUp 6s linear infinite; }
+        @keyframes floatUp { 0% { transform: translateY(110vh) rotate(0deg); opacity: 1; } 100% { transform: translateY(-10vh) rotate(360deg); opacity: 0; } }
+
+        .page { display: none; height: 100dvh; width: 100%; position: absolute; top: 0; left: 0; padding: 25px; overflow-y: auto; z-index: 10; }
+        .active-page { display: flex; flex-direction: column; animation: fadeIn 0.8s ease-in-out forwards; }
+        @keyframes fadeIn { from { opacity: 0; transform: scale(0.9); } to { opacity: 1; transform: scale(1); } }
+
+        .glass { 
+            background: rgba(255, 255, 255, 0.85); 
+            backdrop-filter: blur(15px); 
+            border: 2px solid rgba(255, 77, 109, 0.3); 
+            border-radius: 30px; 
+            box-shadow: 0 15px 40px rgba(255, 77, 109, 0.2);
+            padding: 30px;
+        }
+
+        .polaroid {
+            background: white; padding: 12px 12px 35px 12px;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+            border-radius: 5px; transform: rotate(-2deg);
+        }
+
+        .primary-btn {
+            background: linear-gradient(45deg, #ff4d6d, #ff758f);
+            color: white; padding: 15px 30px; border-radius: 50px;
+            font-weight: 700; box-shadow: 0 10px 20px rgba(255, 77, 109, 0.4);
+            transition: 0.3s; width: 100%;
+        }
+        .primary-btn:active { transform: scale(0.9); }
+
+        /* Finale Decorations */
+        .finale-bg {
+            background: linear-gradient(135deg, #ff4d6d, #ff758f, #ff8fa3);
+            background-size: 400% 400%;
+            animation: gradientBG 10s ease infinite;
+        }
+        @keyframes gradientBG { 0% { background-position: 0% 50%; } 50% { background-position: 100% 50%; } 100% { background-position: 0% 50%; } }
+        .pulse-heart { animation: pulse 1.5s infinite; }
+        @keyframes pulse { 0% { transform: scale(1); } 50% { transform: scale(1.1); } 100% { transform: scale(1); } }
+    </style>
+</head>
+<body onmousemove="spawnSparkle(event)" ontouchmove="spawnSparkle(event)">
+
+    <audio id="bgMusic" loop>
+        <source src="https://www.chosic.com/wp-content/uploads/2021/05/Warm-Memories-Beautiful-Romantic-Piano.mp3" type="audio/mpeg">
+    </audio>
+
+    <div id="heart-box"></div>
+
+    <div id="page1" class="page active-page items-center justify-center text-center">
+        <div class="glass max-w-sm">
+            <h1 class="handwritten text-7xl text-pink-600 mb-6">Bandhul</h1>
+            <p class="text-gray-500 italic mb-8">Every second with you is a memory I treasure. I've written it all down here...</p>
+            <button onclick="startApp()" class="primary-btn text-xl animate-pulse">Enter Our Story ✨</button>
+        </div>
+    </div>
+
+    <div id="page2" class="page py-10">
+        <div class="glass w-full max-w-sm mx-auto text-center">
+            <span class="text-pink-500 font-bold uppercase tracking-widest text-xs">Chapter I: The First Spark</span>
+            <h2 class="handwritten text-4xl mt-2 mb-6 text-pink-600">Chandigarh 2019</h2>
+            <div class="polaroid mb-6"><img src="img1.jpeg" class="w-full h-auto rounded-sm"></div>
+            <p class="text-gray-700 text-sm leading-relaxed text-justify">
+                Our story began in Chandigarh, and right from the start, every day felt like a new discovery. The most unforgettable memory from that time was my birthday trip to Kasauli. I can still feel the mountain chill and see the beautiful hills stretching out around us. You did something so 'you' that day—mixing Scotch Bailey's into ice cream for me. It was such a sweet, creative gesture that made me feel so incredibly special. A piece of my heart stayed in those hills with you that day, and it’s a memory I’ve carried with me ever since, cherishing the magic we shared.
+            </p>
+            <button onclick="nextPage(3)" class="primary-btn mt-8">Turn Page →</button>
+        </div>
+    </div>
+
+    <div id="page3" class="page py-10">
+        <div class="glass w-full max-w-sm mx-auto text-center">
+            <span class="text-pink-500 font-bold uppercase tracking-widest text-xs">Chapter II: Finding Us Again</span>
+            <h2 class="handwritten text-4xl mt-2 mb-6 text-pink-600">November Bengaluru</h2>
+            <div class="polaroid transform rotate-2 mb-6"><img src="img2.jpeg" class="w-full h-auto rounded-sm"></div>
+            <p class="text-gray-700 text-sm leading-relaxed text-justify">
+                November felt like the universe bringing us exactly where we were meant to be. You came all the way to Bengaluru to see me, and it felt like no time had passed at all. We decided to escape the city and headed to Coorg, and that trip was exactly what we needed. I remember sitting in the passenger seat while you drove for hours—we were so caught up in each other, kissing on the highway and making every mile feel like a dream. In Coorg, our stay was so scenic and our room was incredibly cozy. Having you back by my side felt more natural than anything else in the world; it was the perfect beginning to this beautiful new chapter of ours.
+            </p>
+            <button onclick="nextPage(4)" class="primary-btn mt-8">To the High Life →</button>
+        </div>
+    </div>
+
+    <div id="page4" class="page py-10">
+        <div class="glass w-full max-w-sm mx-auto text-center">
+            <span class="text-pink-500 font-bold uppercase tracking-widest text-xs">Chapter III: Our Little Paradise</span>
+            <h2 class="handwritten text-4xl mt-2 mb-6 text-pink-600">Dubai, December</h2>
+            <div class="polaroid transform -rotate-1 mb-6"><img src="img3.jpeg" class="w-full h-auto rounded-sm"></div>
+            <p class="text-gray-700 text-sm leading-relaxed text-justify">
+                December in Dubai was, without a doubt, the best time of my life. It didn't just feel like a vacation; it felt like our honeymoon. We had that stunning apartment with a direct view of the Burj Khalifa, and for those days, we lived exactly like husband and wife. From roaming the vibrant city streets to the quiet, domestic moments of cooking together in our kitchen, everything felt right. Those stolen kisses and the feeling of building a life together, even just for a week, made me realize that I never wanted that feeling to end. We weren't just traveling; we were 'us' in our purest form.
+            </p>
+            <button onclick="nextPage(5)" class="primary-btn mt-8">Homebound →</button>
+        </div>
+    </div>
+
+    <div id="page5" class="page py-10">
+        <div class="glass w-full max-w-sm mx-auto text-center">
+            <span class="text-pink-500 font-bold uppercase tracking-widest text-xs">Chapter IV: The Roots</span>
+            <h2 class="handwritten text-4xl mt-2 mb-6 text-pink-600">Punjab, January</h2>
+            <div class="polaroid transform rotate-1 mb-6"><img src="img4.jpeg" class="w-full h-auto rounded-sm"></div>
+            <p class="text-gray-700 text-sm leading-relaxed text-justify">
+                In January, I finally got to see where you come from. You picking me up at the Chandigarh airport and driving us to Ludhiana felt like the start of such a beautiful, secret adventure. I loved the thrill of staying quietly in your house—just you and me against the world. I remember how you’d steal moments away from Mumma, making excuses just to come and be with me. Those moments you fought for, just to sleep beside me and hold me, meant more than any grand gesture ever could. Between those hidden hours and our time in Chandigarh, nothing beats the memory of seeing that pure smile and excitement on your face when you finally saw the Tunday Kebabs. Seeing you that happy showed me the heart of who you are. Now, I’m just counting the minutes until I can be back in your arms forever.
+            </p>
+            <button onclick="nextPage(6)" class="primary-btn mt-8">Something for you →</button>
+        </div>
+    </div>
+
+    <div id="page6" class="page items-center justify-center text-center">
+        <h2 class="handwritten text-5xl text-pink-600 mb-8">Why I Love You</h2>
+        <div id="reasonBox" class="glass min-h-[150px] flex items-center justify-center italic text-pink-700 text-xl font-semibold mb-8">
+            Click to see a reason...
+        </div>
+        <button onclick="showNextReason()" class="primary-btn mb-4">Give me a reason ❤️</button>
+        <button onclick="nextPage(7)" class="text-gray-400 underline">Okay, let's test you!</button>
+    </div>
+
+    <div id="page7" class="page items-center justify-center">
+        <div class="glass w-full max-w-sm text-center">
+            <p class="font-bold text-xl mb-6">Where is my absolute favorite place to be?</p>
+            <button onclick="alert('Try again, Bandhul! 😂')" class="w-full p-4 border rounded-xl mb-3">Jibhi</button>
+            <button onclick="alert('Nice try! 😂')" class="w-full p-4 border rounded-xl mb-3">Chandigarh</button>
+            <button onclick="nextPage(8)" class="primary-btn">In your arms</button>
+        </div>
+    </div>
+
+    <div id="page8" class="page items-center justify-center">
+        <div class="glass w-full max-w-sm text-center">
+            <p class="font-bold text-xl mb-6">What did you make me drink in Kasauli?</p>
+            <button onclick="nextPage(9)" class="primary-btn">Scotch Bailey's in Ice Cream</button>
+            <button onclick="alert('Offo! No!')" class="w-full p-4 border rounded-xl mt-3">Buttermilk</button>
+            <button onclick="alert('Offo! No!')" class="w-full p-4 border rounded-xl mt-3">Red Bull</button>
+        </div>
+    </div>
+
+    <div id="page9" class="page items-center justify-center">
+        <div class="glass w-full max-w-sm text-center">
+            <p class="font-bold text-xl mb-6">How did we live in Dubai?</p>
+            <button onclick="alert('No, much closer!')" class="w-full p-4 border rounded-xl mb-3">Like Tourists</button>
+            <button onclick="nextPage(10)" class="primary-btn">Like Husband & Wife</button>
+        </div>
+    </div>
+
+    <div id="page10" class="page items-center justify-center text-center">
+        <div class="glass w-full max-w-sm">
+            <h1 class="handwritten text-5xl text-pink-600 mb-8">Bandhul...</h1>
+            <p class="text-2xl font-bold mb-8">Will you be my Valentine?</p>
+            <button onclick="finish()" class="primary-btn text-2xl py-6">YES! ❤️</button>
+            <button id="noBtn" onmouseover="moveNo()" class="text-gray-400 mt-6 block w-full">No</button>
+        </div>
+    </div>
+
+    <div id="page11" class="page items-center justify-center text-center finale-bg text-white">
+        <div class="z-20">
+            <h1 class="handwritten text-6xl mb-6 drop-shadow-lg leading-tight">Yay!</h1>
+            <div class="pulse-heart text-9xl mb-8">❤️</div>
+            <p class="text-3xl italic px-6 font-semibold drop-shadow-md">Happy Valentine's Day, my forever. I love you so much.</p>
+            <p class="text-2xl mt-4 opacity-90">See you soon, my favorite person!</p>
+            <div class="mt-12 text-7xl animate-bounce">🥂🌹💖</div>
+        </div>
+    </div>
+
+    <script>
+        let current = 1;
+        let reasonIndex = 0; 
+
+        function startApp() {
+            document.getElementById('bgMusic').play().catch(e => console.log("Music play failed", e));
+            nextPage(2);
+            startHearts();
+        }
+
+        function nextPage(n) {
+            document.getElementById('page'+current).classList.remove('active-page');
+            document.getElementById('page'+n).classList.add('active-page');
+            current = n;
+        }
+
+        function spawnSparkle(e) {
+            const x = e.clientX || (e.touches && e.touches[0].clientX);
+            const y = e.clientY || (e.touches && e.touches[0].clientY);
+            if (!x || !y) return;
+            const s = document.createElement('div');
+            s.className = 'sparkle-point';
+            s.style.left = x + 'px'; s.style.top = y + 'px';
+            document.body.appendChild(s);
+            setTimeout(() => s.remove(), 800);
+        }
+
+        function startHearts() {
+            setInterval(() => {
+                const h = document.createElement('div');
+                h.innerHTML = "❤️"; h.className = "heart";
+                h.style.left = Math.random() * 100 + "vw";
+                h.style.fontSize = (Math.random() * 20 + 15) + "px";
+                document.getElementById('heart-box').appendChild(h);
+                setTimeout(() => h.remove(), 6000);
+            }, 500);
+        }
+
+        const res = [
+            "How you make me feel comfortable and accept me exactly as I am.",
+            "That you never ask me to change; you love my true self.",
+            "The way you take care of me like a child.",
+            "How you always ask me if I want to eat, even when I'm completely full.",
+            "That you hold my hand every time and everywhere we go.",
+            "The way you protect me from everyone and always cheer me up.",
+            "Your pure smile and excitement over Tunday Kebabs!"
+        ];
+
+        function showNextReason() {
+            document.getElementById('reasonBox').innerText = `"${res[reasonIndex]}"`;
+            reasonIndex = (reasonIndex + 1) % res.length; 
+        }
+
+        function moveNo() {
+            const b = document.getElementById('noBtn');
+            b.style.position = 'fixed';
+            b.style.left = Math.random() * 70 + 'vw';
+            b.style.top = Math.random() * 70 + 'vh';
+        }
+
+        function finish() {
+            confetti({ particleCount: 200, spread: 70, origin: { y: 0.6 } });
+            setTimeout(() => nextPage(11), 1000);
+        }
+    </script>
+</body>
+</html>
